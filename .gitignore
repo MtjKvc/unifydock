@@ -1,0 +1,9 @@
+node_modules/
+out/
+.cache/
+.env
+.env.*
+*.log
+*.sqlite*
+*.pfx
+.DS_Store

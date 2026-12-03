@@ -1,0 +1,28 @@
+{
+  "name": "unifydock",
+  "productName": "UnifyDock",
+  "version": "0.1.0",
+  "description": "A desktop workspace for chat, work, and code across AI providers.",
+  "author": "UnifyDock contributors",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "main": "src/main.mjs",
+  "scripts": {
+    "start": "electron-forge start",
+    "test": "node --test",
+    "package": "electron-forge package",
+    "make": "electron-forge make"
+  },
+  "engines": { "node": ">=24" },
+  "dependencies": {
+    "electron-squirrel-startup": "1.0.1"
+  },
+  "devDependencies": {
+    "@electron-forge/cli": "8.0.1",
+    "@electron-forge/maker-deb": "8.0.1",
+    "@electron-forge/maker-dmg": "8.0.1",
+    "@electron-forge/maker-squirrel": "8.0.1",
+    "electron": "45.6.0"
+  }
+}

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>UnifyDock</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./renderer.mjs"></script>
+</head>
+<body>
+  <aside class="sidebar" aria-label="Conversation history">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">U</span><strong>UnifyDock</strong></div>
+    <button class="new-chat" id="new-chat"><span aria-hidden="true">＋</span> New conversation</button>
+    <label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Search conversations" aria-label="Search conversations"></label>
+    <div class="section-label">Conversations</div>
+    <nav id="history" class="history"></nav>
+    <div class="sidebar-footer">
+      <button id="open-settings">Settings <span aria-hidden="true">⚙</span></button>
+    </div>
+  </aside>
+  <main>
+    <header class="topbar">
+      <nav class="modes" aria-label="Conversation modes">
+        <button data-mode="chat">Chat</button><button data-mode="work">Work</button><button data-mode="code">Code</button>
+      </nav>
+      <div class="chat-actions">
+        <button class="plain" id="refresh-code" hidden>Refresh task</button>
+        <button class="plain" id="rename-chat" hidden>Rename</button>
+        <button class="plain" id="export-chat" hidden>Export</button>
+      </div>
+    </header>
+    <section class="conversation" aria-label="Conversation" id="conversation">
+      <div class="conversation-inner">
+        <div class="welcome" id="welcome">
+          <div class="welcome-mark" aria-hidden="true">U</div>
+          <h1 id="welcome-title">What’s on your mind?</h1>
+          <p id="welcome-detail">Start a conversation and choose the model you want to use.</p>
+        </div>
+        <h1 id="chat-title" class="thread-title" hidden></h1>
+        <div id="messages" class="messages"></div>
+      </div>
+    </section>
+    <section class="composer-area" aria-label="Message composer">
+      <div class="notice" id="notice" role="status" hidden></div>
+      <form class="composer" id="composer">
+        <div class="context-chips" id="context" hidden></div>
+        <div class="reference-picker" id="reference-picker" hidden>
+          <label for="reference-search">Find a conversation to reference</label>
+          <input type="search" id="reference-search" placeholder="Search titles and messages">
+          <div id="reference-results" class="reference-results"></div>
+        </div>
+        <textarea id="message" rows="3" maxlength="16000" aria-label="Message" placeholder="Message UnifyDock · type @ to reference a chat"></textarea>
+        <div class="composer-controls">
+          <button type="button" class="plain tool-button" id="reference-button" title="Reference a chat" aria-label="Reference a chat">@</button>
+          <button type="button" class="plain tool-button" id="attach" hidden>Attach file</button>
+          <button type="button" class="plain tool-button folder" id="folder" hidden>Choose folder</button>
+          <div class="routing">
+            <select id="provider" aria-label="Provider"></select>
+            <input id="model" aria-label="Model ID" type="text" maxlength="180" autocomplete="off">
+          </div>
+          <button class="send" id="send" type="submit">Send <span aria-hidden="true">↑</span></button>
+          <button class="send" id="stop" type="button" hidden>Stop</button>
+        </div>
+      </form>
+    </section>
+  </main>
+  <dialog id="settings">
+    <div class="dialog-heading"><h2>Settings</h2><button class="plain close-dialog" type="button" aria-label="Close settings">×</button></div>
+    <div class="settings-content">
+      <section>
+        <h3>Model providers</h3>
+        <p>Use your own API keys. Keys are saved with your system keyring.</p>
+        <form class="key-row" data-provider="openai">
+          <label for="openai-key">OpenAI</label><input id="openai-key" type="password" maxlength="1024" placeholder="API key" autocomplete="off">
+          <button type="submit">Save</button><button type="button" class="remove-key plain" hidden>Remove</button>
+        </form>
+        <form class="key-row" data-provider="anthropic">
+          <label for="anthropic-key">Anthropic</label><input id="anthropic-key" type="password" maxlength="1024" placeholder="API key" autocomplete="off">
+          <button type="submit">Save</button><button type="button" class="remove-key plain" hidden>Remove</button>
+        </form>
+      </section>
+      <section>
+        <h3>Import conversations</h3>
+        <p>Unzip your account export and choose its <code>conversations.json</code> file.</p>
+        <div class="import-actions"><button data-import="chatgpt">Import ChatGPT</button><button data-import="claude">Import Claude</button></div>
+      </section>
+      <div id="settings-status" role="status" class="notice" hidden></div>
+    </div>
+  </dialog>
+  <dialog id="rename">
+    <form method="dialog" class="settings-content">
+      <h2>Rename conversation</h2>
+      <input id="rename-input" aria-label="Conversation name" required maxlength="120">
+      <div class="import-actions"><button value="save">Save</button><button value="cancel" formnovalidate>Cancel</button></div>
+    </form>
+  </dialog>
+</body>
+</html>
